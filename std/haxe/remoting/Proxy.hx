@@ -26,6 +26,9 @@ package haxe.remoting;
 	create a stub class with all public methods forwarding remoting messages over
 	the connection.
 **/
+#if haxe5
+@:genericBuild(haxe.remoting.ProxyBuilder.build())
+#end
 class Proxy<T> {
 
 	var __cnx : Connection;
